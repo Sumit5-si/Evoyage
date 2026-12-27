@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-skeleton: var(--skeleton);
+  --color-border: var(--border);
+  --color-btn-border: var(--btn-border);
+  --color-input: var(--input);
+  --animate-ripple: ripple 2s ease calc(var(--i, 0) * 0.2s) infinite;
+  --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
+}
+
+@keyframes ripple {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateY(calc(var(--radius) * 1px)) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateY(calc(var(--radius) * 1px)) rotate(-360deg);
+  }
+}
+
+:root {
+  color-scheme: light;
+  --background: #E6F2DD;
+  --foreground: #1F2925;
+  --skeleton: #D5E5D8;
+  --border: #B1D3B9;
+  --btn-border: #B1D3B9;
+  --input: #F7FAF5;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #141E19;
+  --foreground: #EAF3EE;
+  --skeleton: #1D2E26;
+  --border: #2E453A;
+  --btn-border: #2E453A;
+  --input: #1B2923;
+  --radius: 0.75rem;
+}
+
+.animate-ripple {
+  animation: var(--animate-ripple);
+}
+
+.animate-orbit {
+  animation: var(--animate-orbit);
+}
+
+.g-button {
+  border-radius: var(--radius);
+  border: 1px solid var(--btn-border);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F0F5EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #B1D3B9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #88BDA4;
+}
+
+/* Google Maps info window overrides */
+.gm-style-iw-c {
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+}
+
+/* Smooth continuous glide animation for highway cars in Leaflet */
+.leaflet-marker-icon[class*="fleet-car-"] {
+  transition: transform 0.95s linear !important;
+}
